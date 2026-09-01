@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#37A94F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="비건박스">
 <meta name="description" content="비건 식품 정기배송 · 비건 식당 지도 · 모임과 커뮤니티를 담은 앱 프로토타입">
 <link rel="manifest" href="manifest.json">
@@ -110,8 +110,9 @@
   .slide{ position:relative; }
   .slide > *{ position:relative; z-index:1; }
 
-  /* top bars */
-  .topbar{ display:flex; align-items:center; padding:24px 18px 16px; flex-shrink:0; gap:10px; }
+  /* top bars — top padding clears the notch when installed to the home screen */
+  .topbar{ display:flex; align-items:center; flex-shrink:0; gap:10px;
+    padding:calc(24px + env(safe-area-inset-top, 0px)) 18px 16px; }
   .topbar .ttl{ flex:1; text-align:center; font-size:17px; font-weight:700; }
   /* equal-width rails on both sides so the title lands on the true centre */
   .topbar .side{ flex:0 0 60px; display:flex; align-items:center; gap:15px; }
@@ -309,9 +310,10 @@
     color:var(--t2); background:none; border:none; cursor:pointer; font-family:inherit; }
 
   /* restaurant detail */
-  .rhero{ height:210px; position:relative; background:var(--ph-hero); }
+  /* photo runs under the notch; the controls on top of it stay clear of it */
+  .rhero{ height:calc(210px + env(safe-area-inset-top, 0px)); position:relative; background:var(--ph-hero); }
   .rhero .ov{ position:absolute; inset:0 0 auto; display:flex; align-items:center;
-    padding:24px 18px 14px; gap:10px; color:#fff; }
+    padding:calc(24px + env(safe-area-inset-top, 0px)) 18px 14px; gap:10px; color:#fff; }
   .rhero .ov .ttl{ flex:1; text-align:center; font-size:17px; font-weight:700; }
   .rhero .ov .side{ flex:0 0 60px; display:flex; align-items:center; gap:15px; }
   .rhero .ov .side.r{ justify-content:flex-end; }
@@ -544,7 +546,8 @@
   /* splash */
   .splash{ height:100%; background:linear-gradient(165deg,#63D179,#3BAF54);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    color:#fff; text-align:center; padding:0 30px; cursor:pointer; }
+    color:#fff; text-align:center; cursor:pointer;
+    padding:env(safe-area-inset-top, 0px) 30px env(safe-area-inset-bottom, 0px); }
   .splash h1{ font-size:23px; margin:14px 0 0; font-weight:800; }
   .splash .veg{ display:flex; gap:26px; margin:74px 0 46px; opacity:.55; }
   .splash p{ font-size:15px; line-height:1.65; margin:0; }
@@ -1367,7 +1370,7 @@ V.mdetail = function(){
   const m=D.meetDetail;
   const on=S.favs.has('meet1');
   return `<div class="screen">
-    <div class="rhero" style="height:250px;"${bg('mdHero')}><div class="ov"><div class="side"><button onclick="App.back()">${I.back}</button></div>
+    <div class="rhero" style="height:calc(250px + env(safe-area-inset-top,0px));"${bg('mdHero')}><div class="ov"><div class="side"><button onclick="App.back()">${I.back}</button></div>
       <div class="ttl">비건 모임</div><div class="side r"></div></div></div>
     <div class="rhead"><div class="r1"><h1>${m.name}</h1>
       <button style="background:none;border:none;cursor:pointer;padding:0;"
@@ -1386,7 +1389,7 @@ V.mdetail = function(){
 V.festival = function(){
   const f=D.festDetail;
   return `<div class="screen">
-    <div class="rhero" style="height:270px;"${bg('festHero')}><div class="ov"><div class="side"><button onclick="App.back()">${I.back}</button></div>
+    <div class="rhero" style="height:calc(270px + env(safe-area-inset-top,0px));"${bg('festHero')}><div class="ov"><div class="side"><button onclick="App.back()">${I.back}</button></div>
       <div class="ttl">페스티벌</div><div class="side r"></div></div></div>
     <div class="rhead"><h1 style="margin-bottom:14px;">${f.name}</h1>
       <p>일정 : ${f.date}</p><p>장소 : ${f.place}</p>
